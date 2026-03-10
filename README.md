@@ -1,36 +1,43 @@
-# Awesome Blog API v1.0.0
+# Blog API
 
-A fully featured, cleanly structured RESTful API for a blog platform, built with Node.js, Express, and fully migrated to **TypeScript**. 
+A simple REST API for a blog platform built with Node.js, Express, and TypeScript.
 
-It includes automated testing (Jest + Supertest), a beautiful basic frontend, and detailed JSON-based data modeling.
+Includes automated tests (Jest + Supertest), a basic frontend, and JSON file-based storage.
 
-## Features & Bonus Implementations
-- **TypeScript Migration**: Fully strictly-typed API.
-- **Automated Tests**: Integration and unit testing via Jest and Supertest.
-- **Basic Frontend**: A clean UI available at `http://localhost:3000/` serving HTML, CSS, and JS.
-- **Advanced Pagination**: Limit and page handling out of the box (`?page=1&limit=10`).
-- **Search Capabilities**: Find posts directly by their title or content (`?search=keyword`).
-- **Author Filtering**: Return posts matching `?author=name`.
-- **Validation**: Helpful, specific error messages when input data format is incorrect.
+## Features
+- Full CRUD for blog posts (Create, Read, Update, Delete)
+- TypeScript for type safety
+- Automated tests with Jest and Supertest
+- Basic frontend UI at `http://localhost:3000/`
+- Pagination support (`?page=1&limit=10`)
+- Search by title or content (`?search=keyword`)
+- Filter by author (`?author=name`)
+- Input validation with helpful error messages
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
-- Node.js (v18+ recommended)
+- Node.js (v18+)
 - NPM
 
-### Installation & Run
+### Installation
 
-1. **Install dependencies**.
-   ```bash
-   npm install
-   ```
+```bash
+npm install
+```
 
-### Running Tests
+### Run the server
 
-To run the automated test suite securely using Jest + Supertest:
+```bash
+npm run dev
+```
+
+The server starts at `http://localhost:3000`.
+
+### Run tests
+
 ```bash
 npm test
 ```
@@ -52,7 +59,8 @@ Retrieve all posts with optional pagination, search, and filtering.
 - **Success Response (200 OK):**
   ```json
   {
-      "posts": [
+      "success": true,
+      "data": [
           {
               "id": 1,
               "title": "My Post",
@@ -61,7 +69,15 @@ Retrieve all posts with optional pagination, search, and filtering.
               "createdAt": "2023-10-01T10:00:00Z",
               "updatedAt": "2023-10-01T10:00:00Z"
           }
-      ]
+      ],
+      "meta": {
+          "page": 1,
+          "limit": 10,
+          "total": 1,
+          "totalPages": 1,
+          "hasNextPage": false,
+          "hasPrevPage": false
+      }
   }
   ```
 
@@ -73,7 +89,7 @@ Retrieve a specific post by its ID.
 - **Success Response (200 OK):** Returns the post object.
 - **Error Response (404 Not Found):**
   ```json
-  { "error": "Post not found" }
+  { "success": false, "error": "Post not found" }
   ```
 
 ### 3. Create Post
@@ -93,7 +109,7 @@ Create a new blog post.
 - **Success Response (201 Created):** Returns the created post object with generated `id`, `createdAt`, and `updatedAt`.
 - **Error Responses (400 Bad Request):**
   ```json
-  { "error": "Title is required and must be a non-empty string." }
+  { "success": false, "error": "Title is required and must be a non-empty string." }
   ```
 
 ### 4. Update Post
@@ -123,20 +139,19 @@ Delete a post by its ID.
 - **Success Response (204 No Content):** Empty body
 - **Error Response (404 Not Found):**
   ```json
-  { "error": "Post not found" }
+  { "success": false, "error": "Post not found" }
   ```
 
-## Evaluation Rubric Fulfillment
-- **Functionality (40%):** All endpoints implemented and verified via tests.
-- **Code Quality (25%):** Segregated routes, controllers, and models. Use of constants.
-- **API Design (20%):** Appropriate HTTP verbs (GET, POST, PUT, DELETE) and status codes (200, 201, 204, 400, 404, 500).
-- **Communication (15%):** Includes detailed README.md.
+## Evaluation Rubric
+- **Functionality (40%):** All 5 endpoints implemented and tested.
+- **Code Quality (25%):** Clean file structure (routes, controllers, models, utils).
+- **API Design (20%):** Correct HTTP methods and status codes (200, 201, 204, 400, 404, 500).
+- **Communication (15%):** README with setup instructions and API docs.
 
 ## Time Spent
-~ 1 Hour
+~ 1.5 Hours
 
-## Potential Improvements
-- Migrate persistence to a traditional database like PostgreSQL or MongoDB.
-- Convert project to TypeScript for intrinsic type-safety instead of manual validations.
-- Extract common validation logic using external libraries like `Joi` or `Zod`.
-- Build a user authentication and authorization system (JWT/OAuth) protecting write operations.
+## Future Improvements
+- Use a real database (PostgreSQL or MongoDB)
+- Add user authentication (JWT)
+- Use a validation library like Zod

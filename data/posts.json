@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "title": "Getting Started with Node.js",
+    "content": "Node.js is a JavaScript runtime built on Chrome's V8 engine. It allows you to run JavaScript on the server side, making it possible to build scalable network applications with ease.",
+    "author": "Jane Doe",
+    "createdAt": "2026-03-01T10:00:00.000Z",
+    "updatedAt": "2026-03-01T10:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "title": "Understanding REST APIs",
+    "content": "REST (Representational State Transfer) is an architectural style for designing networked applications. It relies on stateless, client-server communication using standard HTTP methods like GET, POST, PUT, and DELETE.",
+    "author": "John Smith",
+    "createdAt": "2026-03-05T14:30:00.000Z",
+    "updatedAt": "2026-03-05T14:30:00.000Z"
+  },
+  {
+    "id": 3,
+    "title": "TypeScript Best Practices",
+    "content": "TypeScript adds static typing to JavaScript, catching errors at compile time rather than runtime. Key practices include using strict mode, leveraging interfaces, and avoiding the any type whenever possible.",
+    "author": "Jane Doe",
+    "createdAt": "2026-03-08T09:15:00.000Z",
+    "updatedAt": "2026-03-08T09:15:00.000Z"
+  }
+]
