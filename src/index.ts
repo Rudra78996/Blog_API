@@ -9,6 +9,11 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '../public')));
 
+// Health check
+app.get('/', (_req, res) => {
+    res.json({ status: 'ok', uptime: process.uptime() });
+});
+
 // Routes
 app.use('/api', postRoutes);
 
